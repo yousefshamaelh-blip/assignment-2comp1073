@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slice House - Order a Pizza</title>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- JS is deferred since it's linked in the head, so it runs after the DOM is parsed -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>🍕 Slice House</h1>
+    <p class="tagline">Build your own pizza, your way.</p>
+  </header>
+
+  <!-- my info gets injected here -->
+  <p id="student-info" class="student-info"></p>
+
+  <main class="page-wrap">
+
+    <!-- ORDER FORM -->
+    <form id="pizza-form" novalidate>
+
+      <fieldset>
+        <legend>1. Customer Details</legend>
+
+        <label for="customer-name">Full Name</label>
+        <input type="text" id="customer-name" name="customerName" placeholder="e.g. Jordan Lee" required minlength="2">
+        <span class="error-msg" id="err-customer-name"></span>
+
+        <label for="customer-phone">Phone Number</label>
+        <input type="tel" id="customer-phone" name="customerPhone" placeholder="e.g. 5195551234" required pattern="^\d{10}$">
+        <span class="error-msg" id="err-customer-phone"></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Choose Your Base</legend>
+
+        <label for="size">Pizza Size</label>
+        <select id="size" name="size" required>
+          <option value="">-- Select a size --</option>
+          <option value="Small (10&quot;)">Small (10")</option>
+          <option value="Medium (12&quot;)">Medium (12")</option>
+          <option value="Large (14&quot;)">Large (14")</option>
+          <option value="X-Large (16&quot;)">X-Large (16")</option>
+        </select>
+        <span class="error-msg" id="err-size"></span>
+
+        <label for="crust">Crust Type</label>
+        <select id="crust" name="crust" required>
+          <option value="">-- Select a crust --</option>
+          <option value="Thin & Crispy">Thin & Crispy</option>
+          <option value="Classic Hand-Tossed">Classic Hand-Tossed</option>
+          <option value="Deep Dish">Deep Dish</option>
+          <option value="Stuffed Crust">Stuffed Crust</option>
+          <option value="Gluten-Free">Gluten-Free</option>
+        </select>
+        <span class="error-msg" id="err-crust"></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Pick Your Toppings (choose at least 1)</legend>
+
+        <div class="checkbox-grid">
+          <label class="checkbox-item"><input type="checkbox" name="toppings" value="Pepperoni"> Pepperoni</label>
+          <label class="checkbox-item"><input type="checkbox" name="toppings" value="Mushrooms"> Mushrooms</label>
+          <label class="checkbox-item"><input type="checkbox" name="toppings" value="Onions"> Onions</label>
+          <label class="checkbox-item"><input type="checkbox" name="toppings" value="Green Peppers"> Green Peppers</label>
+          <label class="checkbox-item"><input type="checkbox" name="toppings" value="Black Olives"> Black Olives</label>
+          <label class="checkbox-item"><input type="checkbox" name="toppings" value="Pineapple"> Pineapple</label>
+          <label class="checkbox-item"><input type="checkbox" name="toppings" value="Extra Cheese"> Extra Cheese</label>
+          <label class="checkbox-item"><input type="checkbox" name="toppings" value="Bacon"> Bacon</label>
+          <label class="checkbox-item"><input type="checkbox" name="toppings" value="Spinach"> Spinach</label>
+        </div>
+        <span class="error-msg" id="err-toppings"></span>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Extras</legend>
+
+        <label for="sauce">Sauce</label>
+        <select id="sauce" name="sauce" required>
+          <option value="">-- Select a sauce --</option>
+          <option value="Classic Tomato">Classic Tomato</option>
+          <option value="BBQ">BBQ</option>
+          <option value="Garlic White Sauce">Garlic White Sauce</option>
+          <option value="Pesto">Pesto</option>
+        </select>
+        <span class="error-msg" id="err-sauce"></span>
+
+        <label for="spice-level">Spice Level: <span id="spice-value">Mild</span></label>
+        <input type="range" id="spice-level" name="spiceLevel" min="0" max="3" step="1" value="0">
+
+        <label class="checkbox-item standalone">
+          <input type="checkbox" id="extra-cheesy" name="extraCheesy"> Make it extra cheesy
+        </label>
+
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" min="1" max="10" value="1" required>
+        <span class="error-msg" id="err-quantity"></span>
+
+        <label for="delivery">Delivery Method</label>
+        <div class="radio-row">
+          <label><input type="radio" name="delivery" value="Pickup" checked> Pickup</label>
+          <label><input type="radio" name="delivery" value="Delivery"> Delivery</label>
+        </div>
+
+        <label for="instructions">Special Instructions (optional)</label>
+        <textarea id="instructions" name="instructions" rows="3" maxlength="200" placeholder="e.g. light on the sauce, cut into squares..."></textarea>
+      </fieldset>
+
+      <button type="submit" id="order-btn">Order Pizza 🍕</button>
+    </form>
+
+    <!--ORDER OUTPUT -->
+    <section id="order-output" class="order-output hidden" aria-live="polite">
+      <h2>Order Confirmed!</h2>
+      <p id="order-summary"></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Slice House. Made with dough and JavaScript.</p>
+  </footer>
+
+</body>
+</html>
